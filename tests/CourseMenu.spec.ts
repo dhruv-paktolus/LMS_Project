@@ -555,6 +555,94 @@ test.describe('LMS - Course Menu Module', () => {
 
 
         // ============================================================
+        // STEP 22 - EDIT CONTENT
+        // ============================================================
+
+        console.log('');
+        console.log(
+            '================================================'
+        );
+        console.log(
+            'STEP 22: EDIT CONTENT'
+        );
+        console.log(
+            '================================================'
+        );
+
+        await courseMenu.clickEditContent();
+
+        await takeScreenshot(
+            '19_Edit_Content'
+        );
+
+
+        // ============================================================
+        // STEP 23 - PAYROLL ACCOUNTING CONTENT
+        // ============================================================
+
+        console.log('');
+        console.log(
+            '================================================'
+        );
+        console.log(
+            'STEP 23: PAYROLL ACCOUNTING CONTENT'
+        );
+        console.log(
+            '================================================'
+        );
+
+        await courseMenu.clickPayrollAccountingContent();
+
+        await takeScreenshot(
+            '20_Payroll_Accounting_Content'
+        );
+
+
+        // ============================================================
+        // STEP 24 - CHAPTERS 1-8
+        // ============================================================
+
+        console.log('');
+        console.log(
+            '================================================'
+        );
+        console.log(
+            'STEP 24: CHAPTERS 1-8'
+        );
+        console.log(
+            '================================================'
+        );
+
+        await courseMenu.clickChaptersOneToEight();
+
+        await takeScreenshot(
+            '21_Chapters_1-8'
+        );
+
+
+        // ============================================================
+        // STEP 25 - CHAPTER 1
+        // ============================================================
+
+        console.log('');
+        console.log(
+            '================================================'
+        );
+        console.log(
+            'STEP 25: CHAPTER 1'
+        );
+        console.log(
+            '================================================'
+        );
+
+        await courseMenu.clickAllChapters();
+
+        await takeScreenshot(
+            '22_All_Chapters'
+        );
+
+
+        // ============================================================
         // COMPLETE
         // ============================================================
 

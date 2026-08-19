@@ -49,8 +49,11 @@ export class CourseMenu extends BasePage {
     readonly courseBackupLink: Locator;
     readonly deleteResetCourseLink: Locator;
     readonly restoreCoursesLink: Locator;
-
-
+    readonly editContentLink: Locator;
+    readonly payrollAccountingContentLink: Locator;
+    readonly chaptersOneToEightLink: Locator;
+    readonly chapterOneLink: Locator;
+    readonly chapterLinks: Locator[];
 
 
     constructor(page: Page) {
@@ -229,8 +232,37 @@ export class CourseMenu extends BasePage {
         this.restoreCoursesLink = page.locator(
             '#showDeletedCourse'
         );
-    }
 
+        this.editContentLink = page.getByRole('link', {
+            name: 'Edit Content',
+            exact: true
+        });
+
+        this.payrollAccountingContentLink = page.locator(
+            '#leftMenu span[id^="U"]'
+        ).filter({
+            hasText: 'Payroll Accounting, 9th Edition'
+        });
+
+        this.chaptersOneToEightLink = page.locator(
+            'h3'
+        ).filter({
+            hasText: 'Chapters 1-8'
+        });
+
+        this.chapterOneLink = page.locator(
+            'a'
+        ).filter({
+            hasText: 'Chapter 1:'
+        }).first();
+
+        this.chapterLinks = Array.from(
+            { length: 8 },
+            (_, index) => page.locator('a').filter({
+                hasText: `Chapter ${index + 1}:`
+            }).first()
+        );
+    }
 
     // ============================================================
     // OPEN GRADEBOOK
@@ -877,4 +909,148 @@ export class CourseMenu extends BasePage {
             '✓ Restore Courses clicked'
         );
     }
+
+
+    // ============================================================
+    // 23. EDIT CONTENT
+    // ============================================================
+
+    async clickEditContent() {
+
+        await expect(
+            this.editContentLink
+        ).toBeVisible({
+            timeout: 30000
+        });
+
+        await this.editContentLink.click();
+
+        await this.page.waitForLoadState(
+            'domcontentloaded'
+        );
+
+        await this.page.waitForTimeout(1000);
+
+        console.log(
+            '✓ Edit Content clicked'
+        );
+    }
+
+
+    // ============================================================
+    // 24. PAYROLL ACCOUNTING CONTENT
+    // ============================================================
+
+    async clickPayrollAccountingContent() {
+
+        await expect(
+            this.payrollAccountingContentLink
+        ).toBeVisible({
+            timeout: 30000
+        });
+
+        await this.payrollAccountingContentLink.click();
+
+        await this.page.waitForLoadState(
+            'domcontentloaded'
+        );
+
+        await this.page.waitForTimeout(1000);
+
+        console.log(
+            '✓ Payroll Accounting, 9th Edition clicked'
+        );
+    }
+
+
+    // ============================================================
+    // 25. CHAPTERS 1-8
+    // ============================================================
+
+    async clickChaptersOneToEight() {
+
+        await expect(
+            this.chaptersOneToEightLink
+        ).toBeVisible({
+            timeout: 30000
+        });
+
+        await this.chaptersOneToEightLink.click();
+
+        await this.page.waitForLoadState(
+            'domcontentloaded'
+        );
+
+        await this.page.waitForTimeout(1000);
+
+        console.log(
+            '✓ Chapters 1-8 clicked'
+        );
+    }
+
+
+    // ============================================================
+    // 26. CHAPTER 1
+    // ============================================================
+
+    async clickChapterOne() {
+
+        await expect(
+            this.chapterOneLink
+        ).toBeVisible({
+            timeout: 30000
+        });
+
+        await this.chapterOneLink.click();
+
+        await this.page.waitForLoadState(
+            'domcontentloaded'
+        );
+
+        await this.page.waitForTimeout(1000);
+
+        console.log(
+            '✓ Chapter 1 clicked'
+        );
+    }
+
+
+    // ============================================================
+    // 27. ALL CHAPTERS
+    // ============================================================
+
+    async clickAllChapters() {
+
+        for (let index = 0; index < this.chapterLinks.length; index++) {
+
+            const chapterLink = this.chapterLinks[index];
+
+            await expect(
+                chapterLink
+            ).toBeVisible({
+                timeout: 30000
+            });
+
+            await chapterLink.click();
+
+            await this.page.waitForTimeout(1000);
+
+            console.log(
+                `✓ Chapter ${index + 1} clicked`
+            );
+        }
+    }
+
 }
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1 @@
+export { StudentTestPage } from './ViewAsStudentPage';
