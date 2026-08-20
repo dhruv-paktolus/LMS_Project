@@ -95,63 +95,63 @@ test(
         await studentTestPage.clickStartTest();
 
         // ============================================================
-        // STEP 6 - BIT
+        // STEP 6 - Prior year's gross wages 
         // ============================================================
 
         console.log('');
         console.log('========================================');
-        console.log('STEP 6 - BIT');
+        console.log('STEP 6 - Prior year\'s gross wages ');
         console.log('========================================');
 
         await studentTestPage.selectBit();
 
         await studentTestPage.clickNext(
-            '06_Next_After_Bit.png'
+            '06_Next_After_Prior year\'s gross wages .png'
         );
 
         // ============================================================
-        // STEP 7 - INCENTIVE PLAN
+        // STEP 7 - State government workers 
         // ============================================================
 
         console.log('');
         console.log('========================================');
-        console.log('STEP 7 - INCENTIVE PLAN');
+        console.log('STEP 7 - State government workers ');
         console.log('========================================');
 
         await studentTestPage.selectIncentivePlan();
 
         await studentTestPage.clickNext(
-            '08_Next_After_Incentive_Plan.png'
+            '08_Next_After_State_government_workers.png'
         );
 
         // ============================================================
-        // STEP 8 - SICK PAY
+        // STEP 8 - 150%
         // ============================================================
 
         console.log('');
         console.log('========================================');
-        console.log('STEP 8 - SICK PAY');
+        console.log('STEP 8 - 150%');
         console.log('========================================');
 
         await studentTestPage.selectSickPay();
 
         await studentTestPage.clickNext(
-            '10_Next_After_Sick_Pay.png'
+            '10_Next_After_150%.png'
         );
 
         // ============================================================
-        // STEP 9 - NONDISCRETIONARY
+        // STEP 9 - Landscaper (bagging leaves) 
         // ============================================================
 
         console.log('');
         console.log('========================================');
-        console.log('STEP 9 - NONDISCRETIONARY');
+        console.log('STEP 9 - Landscaper (bagging leaves) ');
         console.log('========================================');
 
         await studentTestPage.selectNondiscretionary();
 
         await studentTestPage.clickNext(
-            '12_Next_After_Nondiscretionary.png'
+            '12_Next_After_Landscaper_(bagging_leaves).png'
         );
 
         // ============================================================

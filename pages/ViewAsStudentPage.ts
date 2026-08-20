@@ -83,6 +83,7 @@ export class StudentTestPage {
                 name: 'Payroll Accounting 9th Edition (AUTO01-AUTO)',
                 exact: true
             })
+            .first()
             .locator('xpath=ancestor::*[.//a[normalize-space()="Tests"]][1]')
             .getByRole('link', {
                 name: 'Tests',
@@ -117,7 +118,7 @@ export class StudentTestPage {
         // ========================================================
 
         this.bitRadio = this.page.getByRole('radio', {
-            name: 'Bit',
+            name: 'Prior year\'s gross wages ',
             exact: true
         });
 
@@ -126,7 +127,7 @@ export class StudentTestPage {
         // ========================================================
 
         this.incentivePlanRadio = this.page.getByRole('radio', {
-            name: 'Incentive plan',
+            name: 'State government workers',
             exact: true
         });
 
@@ -135,7 +136,7 @@ export class StudentTestPage {
         // ========================================================
 
         this.sickPayRadio = this.page.getByRole('radio', {
-            name: 'Sick pay',
+            name: '150%',
             exact: true
         });
 
@@ -144,7 +145,7 @@ export class StudentTestPage {
         // ========================================================
 
         this.nondiscretionaryRadio = this.page.getByRole('radio', {
-            name: 'nondiscretionary',
+            name: 'Landscaper (bagging leaves) ',
             exact: true
         });
 

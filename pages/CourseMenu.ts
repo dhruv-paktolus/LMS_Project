@@ -80,6 +80,7 @@ export class CourseMenu extends BasePage {
             .filter({
                 hasText: 'Payroll Accounting 9th Edition (AUTO01-AUTO)'
             })
+            .first()
             .getByRole('link', {
                 name: 'Gradebook',
                 exact: true
